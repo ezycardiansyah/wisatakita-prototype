@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WisataKita - Inovasi Digital Pariwisata Lokal Berkelanjutan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+  <!-- TOP NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#mainContent" class="brand" data-nav="home">
+        <span class="brand-mark">W</span>
+        <span class="brand-text">WisataKita</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="btnMobileMenu" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primaryNav">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="nav-links" id="primaryNav" aria-label="Navigasi Utama">
+        <a href="#eksplorasi" class="nav-link active" data-nav="home">Eksplorasi Desa</a>
+        <button type="button" class="nav-link" id="navBundling">Paket Bundling</button>
+        <a href="#agenda-budaya" class="nav-link" data-nav="agenda">Agenda Budaya</a>
+        <a href="#dampak-konservasi" class="nav-link" data-nav="impact">Dampak Konservasi</a>
+        <button type="button" class="mobile-portal" id="btnMobilePortal">Portal Desa / UMKM</button>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="activeRoleBadge" class="role-pill hidden">Peran: Pokdarwis</span>
+        <button type="button" class="btn btn-outline" id="btnPortalDesa">Portal Desa</button>
+        <button type="button" class="btn btn-primary" id="btnOpenLogin">Masuk</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: BERANDA & SMART VILLAGE EXPLORER -->
+  <main id="mainContent" class="view-section active" tabindex="-1">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-highlight">
+            <span class="dot-sage"></span>
+            <span>Simulasi: 85% nilai transaksi ke pelaku lokal</span>
+          </div>
+          <h1 class="hero-title">Temukan Desa Wisata Autentik, Jaga Alam &amp; Budayanya.</h1>
+          <p class="hero-subtitle">
+            Satu portal web terpadu untuk menjelajahi pesona persawahan, air terjun, hutan, dan budaya lokal sekaligus memesan homestay, kuliner, dan pemandu warga secara transparan.
+          </p>
+        </div>
+
+        <button type="button" class="hero-featured-card" data-open-village="cisarua-asri" aria-label="Lihat detail Desa Wisata Cisarua Asri">
+          <div class="featured-art art-terrace">
+            <svg viewBox="0 0 420 220" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="420" height="220" fill="#233d32" />
+              <circle cx="330" cy="58" r="28" fill="#f3dfc1" opacity="0.92" />
+              <path d="M0,125 Q110,92 230,122 T420,108 L420,220 L0,220 Z" fill="#355849" />
+              <path d="M0,152 Q140,128 270,154 T420,140 L420,220 L0,220 Z" fill="#4a735e" />
+              <path d="M0,180 Q160,164 310,186 T420,175 L420,220 L0,220 Z" fill="#172a22" />
+            </svg>
+            <div class="featured-overlay">
+              <div>
+                <span class="featured-tag">DESA WISATA UNGGULAN</span>
+                <h2 class="featured-name">Desa Wisata Cisarua Asri &bull; Bogor</h2>
+              </div>
+              <span class="quota-chip mono" id="heroFeaturedQuota">Kuota 18/40</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- SEARCH & FILTER BAR -->
+      <div class="container">
+        <form class="search-bar" id="searchFilterForm">
+          <div class="search-field">
+            <label for="filterRegion">DESTINASI / WILAYAH</label>
+            <select id="filterRegion">
+              <option value="all">Semua Wilayah Jawa Barat</option>
+              <option value="Bogor">Bogor &amp; Puncak</option>
+              <option value="Sukabumi">Sukabumi &amp; Geopark</option>
+              <option value="Pangandaran">Pangandaran &amp; Pesisir</option>
+            </select>
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-field">
+            <label for="filterCategory">KATEGORI WISATA</label>
+            <select id="filterCategory">
+              <option value="all">Alam &amp; Budaya (Semua)</option>
+              <option value="Persawahan">Persawahan</option>
+              <option value="Air Terjun">Air Terjun</option>
+              <option value="Pantai">Pantai</option>
+              <option value="Budaya">Budaya</option>
+            </select>
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-field">
+            <label for="filterDate">TANGGAL KUNJUNGAN</label>
+            <input type="date" id="filterDate" value="2026-12-14" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-search">Cari Desa</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CURATED VILLAGES CATALOG -->
+    <section id="eksplorasi" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Destinasi Desa Terkurasi</h2>
+            <p class="section-desc">Contoh desa wisata untuk mendemonstrasikan alur reservasi dan kuota harian.</p>
+          </div>
+
+          <div class="category-pills" role="group" aria-label="Filter Kategori Wisata">
+            <button type="button" class="cat-pill active" data-cat="all" aria-pressed="true">Semua</button>
+            <button type="button" class="cat-pill" data-cat="Persawahan" aria-pressed="false">Persawahan</button>
+            <button type="button" class="cat-pill" data-cat="Air Terjun" aria-pressed="false">Air Terjun</button>
+            <button type="button" class="cat-pill" data-cat="Pantai" aria-pressed="false">Pantai</button>
+            <button type="button" class="cat-pill" data-cat="Budaya" aria-pressed="false">Budaya</button>
+          </div>
+        </div>
+
+        <div id="catalogStatus" class="catalog-status hidden" role="status" aria-live="polite"></div>
+        <div id="villageGrid" class="village-grid" aria-busy="false">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GREEN IMPACT & TRANSPARENCY BANNER -->
+    <section id="dampak-konservasi" class="impact-banner-section">
+      <div class="container">
+        <div class="impact-box">
+          <div class="impact-box-head">
+            <div>
+              <span class="eyebrow">GREEN IMPACT TRACKER &amp; EKONOMI ADIL</span>
+              <h2 class="section-title">Transparansi Distribusi Nilai Setiap Transaksi</h2>
+            </div>
+            <span class="badge-sage">Data contoh untuk simulasi</span>
+          </div>
+
+          <div class="split-bar-large" aria-label="Distribusi 85% UMKM, 7% Desa, 8% Platform">
+            <div class="split-seg seg-umkm" style="width: 85%;">85% Pelaku Usaha Lokal (UMKM Desa)</div>
+            <div class="split-seg seg-desa" style="width: 7%;">7% Desa</div>
+            <div class="split-seg seg-plat" style="width: 8%;">8% Platform</div>
+          </div>
+
+          <div class="impact-metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">TOTAL DANA TERSALUR KE UMKM</span>
+              <strong class="metric-val mono" id="globalUmkmTotal">Rp 48.650.000</strong>
+              <span class="metric-sub">Contoh 42 mitra homestay, kuliner &amp; pemandu lokal</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">KAS KONSERVASI &amp; PERAWATAN DESA</span>
+              <strong class="metric-val mono" id="globalConservationTotal">Rp 6.420.000</strong>
+              <span class="metric-sub">Contoh pengelolaan sampah jalur &amp; sanggar budaya</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">KUOTA TERKENDALI HARI INI</span>
+              <strong class="metric-val mono" id="globalQuotaSummary">85 / 145 Slot</strong>
+              <span class="metric-sub">Pencegahan overtourism real-time aktif</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CULTURAL AGENDA SECTION -->
+    <section id="agenda-budaya" class="agenda-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Agenda Budaya &amp; Kearifan Lokal</h2>
+            <p class="section-desc">Contoh agenda budaya untuk mendemonstrasikan paket kunjungan desa.</p>
+          </div>
+        </div>
+
+        <div class="agenda-grid">
+          <article class="agenda-card">
+            <span class="agenda-date mono">14 DES 2026 &bull; 08.00 WIB</span>
+            <h3>Ngarak Padi &amp; Jelajah Terasering</h3>
+            <p>Desa Wisata Cisarua Asri, Bogor &bull; Dipandu kelompok tani &amp; Pokdarwis setempat.</p>
+            <button type="button" class="link-btn" data-open-village="cisarua-asri">Pesan Paket Desa &rarr;</button>
+          </article>
+          <article class="agenda-card">
+            <span class="agenda-date mono">19 DES 2026 &bull; 15.30 WIB</span>
+            <h3>Lokakarya Kopi Hutan &amp; Anyaman Bambu</h3>
+            <p>Kampung Adat Curug Cikaso, Sukabumi &bull; Kapasitas terbatas 25 pengunjung per hari.</p>
+            <button type="button" class="link-btn" data-open-village="curug-cikaso">Pesan Paket Desa &rarr;</button>
+          </article>
+          <article class="agenda-card">
+            <span class="agenda-date mono">22 DES 2026 &bull; 07.00 WIB</span>
+            <h3>Tanam Bibit Mangrove &amp; Kuliner Pesisir</h3>
+            <p>Desa Pesisir Batu Karas, Pangandaran &bull; Kontribusi langsung restorasi sabuk hijau pantai.</p>
+            <button type="button" class="link-btn" data-open-village="batu-karas">Pesan Paket Desa &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: DETAIL DESTINASI, RESERVASI TERPADU & ECO-PLEDGE -->
+  <section id="viewBooking" class="view-section">
+    <div class="container booking-container">
+      <div class="booking-topbar">
+        <button type="button" class="btn-back" id="btnBackToExplore">&larr; Kembali ke Eksplorasi Desa</button>
+        <span class="url-pill mono" id="detailUrlBreadcrumb">wisatakita.id/reservasi/cisarua-asri</span>
+      </div>
+
+      <!-- VILLAGE HEADER BANNER -->
+      <div class="detail-hero-card">
+        <div class="detail-hero-info">
+          <div class="detail-meta-row">
+            <span class="badge-forest" id="detailCategoryBadge">PERSAWAHAN &amp; BUDAYA</span>
+            <span class="detail-rating" id="detailLocationRating">Bogor, Jawa Barat &bull; &#9733; 4.9 (124 ulasan terverifikasi)</span>
+          </div>
+          <h1 class="detail-title" id="detailVillageName">Desa Wisata Cisarua Asri</h1>
+          <p class="detail-desc" id="detailVillageDesc">
+            Kawasan ekowisata berbasis masyarakat di kaki pegunungan Bogor yang memadukan lanskap terasering sawah organik, kuliner tradisional Sunda olahan warga, dan jalur edukasi konservasi mata air desa.
+          </p>
+        </div>
+        <div class="detail-hero-stats">
+          <div class="stat-pill-box">
+            <span class="stat-pill-label">KONTROL KUOTA HARIAN (SIMULASI)</span>
+            <strong class="stat-pill-value mono" id="detailHeroQuota">22 / 40 Wisatawan</strong>
+          </div>
+          <div class="stat-pill-box">
+            <span class="stat-pill-label">SKEMA BAGI HASIL (SIMULASI)</span>
+            <strong class="stat-pill-value mono">85% UMKM &bull; 7% Desa</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO-COLUMN INTEGRATED BOOKING & ECO-PLEDGE -->
+      <div class="booking-grid">
+        <!-- LEFT COLUMN: BUNDLING & ECO-PLEDGE -->
+        <div class="booking-left">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2 class="panel-title" id="bundlingHeading">1. Paket Bundling UMKM - Desa Wisata Cisarua Asri</h2>
+              <span class="date-tag mono" id="bookingDateBadge">14 Des 2026</span>
+            </div>
+            <p class="panel-hint">Pilih atau sesuaikan layanan warga lokal yang tergabung dalam paket wisata terpadu:</p>
+
+            <div id="bundlingItemsList" class="bundling-list">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Komitmen Pariwisata Bertanggung Jawab (Eco &amp; Cultural Pledge)</h2>
+              <span class="badge-terracotta-soft">Wajib Disetujui</span>
+            </div>
+
+            <ul class="pledge-rules" id="pledgeRulesList">
+              <li>Tidak meninggalkan sampah plastik di area persawahan, hutan, maupun sumber air desa.</li>
+              <li>Menghormati norma adat, jam tenang warga, serta meminta izin sebelum memotret aktivitas budaya.</li>
+              <li>Mengikuti jalur kunjungan resmi bersama pemandu lokal demi menjaga kelestarian ekosistem.</li>
+            </ul>
+
+            <label class="pledge-checkbox-box" for="ecoPledgeCheck">
+              <input type="checkbox" id="ecoPledgeCheck" />
+              <span id="ecoPledgeLabel">
+                Saya membaca dan berkomitmen mematuhi Panduan Etika Lingkungan &amp; Budaya Desa Wisata Cisarua Asri.
+              </span>
+            </label>
+            <p class="validation-msg hidden" id="pledgeErrorMsg" role="alert" aria-live="polite">
+              Silakan centang persetujuan Eco &amp; Cultural Pledge terlebih dahulu sebelum melanjutkan pembayaran.
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: QUOTA CONTROL & REVENUE TRANSPARENCY -->
+        <aside class="booking-right">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 class="panel-subtitle">Kontrol Daya Dukung Harian</h3>
+              <span class="status-badge status-safe" id="quotaStatusBadge">AMAN</span>
+            </div>
+
+            <div class="quota-row">
+              <span>Kunjungan Terpesan (<span id="quotaDateInline">14 Des 2026</span>)</span>
+              <strong class="mono" id="quotaFractionText">22 / 40 Wisatawan</strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="quotaProgressBar" style="width: 55%;"></div>
+            </div>
+
+            <p class="panel-note">
+              Kuota dibatasi oleh Pokdarwis untuk mencegah overtourism dan menjaga kenyamanan kawasan wisata.
+            </p>
+
+            <div class="visitor-control">
+              <label for="visitorCountInput">Jumlah Wisatawan (Slot)</label>
+              <div class="stepper">
+                <button type="button" id="btnDecVisitor" aria-label="Kurangi pengunjung">&minus;</button>
+                <input type="number" id="visitorCountInput" value="2" min="1" max="10" readonly />
+                <button type="button" id="btnIncVisitor" aria-label="Tambah pengunjung">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-subtitle">Ringkasan &amp; Transparansi Bagi Hasil</h3>
+
+            <div class="summary-line">
+              <span>Paket Bundling UMKM (<span id="selectedServiceCount">3</span> Layanan &times; <span id="summaryVisitorCount">2</span> org)</span>
+              <strong class="mono" id="subtotalAmount">Rp 770.000</strong>
+            </div>
+
+            <label class="donation-line" for="conservationDonateCheck">
+              <span class="donation-left">
+                <input type="checkbox" id="conservationDonateCheck" checked />
+                <span>Donasi Konservasi Sukarela (100% ke Desa)</span>
+              </span>
+              <strong class="mono">+ Rp 15.000</strong>
+            </label>
+
+            <div class="total-line">
+              <span>Total Pembayaran</span>
+              <strong class="mono total-price" id="totalPaymentAmount">Rp 785.000</strong>
+            </div>
+
+            <div class="distribution-box">
+              <div class="dist-title">Distribusi Nilai Paket (Green Impact Tracker)</div>
+              <div class="mini-split-bar">
+                <span class="seg-umkm" style="width: 85%;"></span>
+                <span class="seg-desa" style="width: 7%;"></span>
+                <span class="seg-plat" style="width: 8%;"></span>
+              </div>
+              <div class="dist-legend mono">
+                <span><i class="dot-umkm"></i>85% UMKM (<strong id="splitUmkmVal">Rp 654.500</strong>)</span>
+                <span><i class="dot-desa"></i>7% Desa (<strong id="splitDesaVal">Rp 53.900</strong>)</span>
+                <span><i class="dot-plat"></i>8% Platform (<strong id="splitPlatVal">Rp 61.600</strong>)</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="btnPayQris">
+              Bayar via QRIS &amp; Terbitkan E-Ticket
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: DASHBOARD PENGELOLA DESA (POKDARWIS) & MITRA UMKM -->
+  <section id="viewDashboard" class="view-section">
+    <div class="container dashboard-container">
+      <div class="booking-topbar">
+        <button type="button" class="btn-back" id="btnExitDashboard">&larr; Kembali ke Tampilan Wisatawan</button>
+        <span class="url-pill mono">wisatakita.id/dashboard-desa &bull; Role-Based Access Control</span>
+      </div>
+
+      <div class="dash-header">
+        <div>
+          <span class="eyebrow" id="dashRoleSubtitle">PANEL PENGELOLA DESA WISATA (POKDARWIS / BUMDES)</span>
+          <h1 class="section-title" id="dashTitle">Dashboard Desa Wisata Cisarua Asri</h1>
+        </div>
+        <div class="dash-switch">
+          <button type="button" class="cat-pill active" data-dash-role="pokdarwis">Tampilan Pokdarwis</button>
+          <button type="button" class="cat-pill" data-dash-role="umkm">Tampilan Mitra UMKM</button>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">KUNJUNGAN HARI INI (CISARUA ASRI)</span>
+          <strong class="kpi-value mono" id="dashKunjunganVal">22 / 40 Slot</strong>
+          <span class="kpi-foot text-sage">Data simulasi untuk demonstrasi</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">OMZET BERSIH MITRA UMKM (85%)</span>
+          <strong class="kpi-value mono" id="dashOmzetUmkmVal">Rp 7.199.500</strong>
+          <span class="kpi-foot">Nilai contoh, bukan transaksi nyata</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">DANA KAS DESA &amp; KONSERVASI</span>
+          <strong class="kpi-value mono" id="dashDanaDesaVal">Rp 922.900</strong>
+          <span class="kpi-foot">Nilai contoh, bukan kas desa nyata</span>
+        </div>
+      </div>
+
+      <!-- QUOTA CONTROL & QR CHECK-IN SIMULATOR -->
+      <div class="dash-tools-grid">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-subtitle">Kontrol Kuota Daya Dukung Titik Wisata</h2>
+            <span class="badge-sage">Real-Time Sync</span>
+          </div>
+          <p class="panel-hint">
+            Sesuaikan batas maksimum wisatawan harian untuk mencegah kepadatan berlebih di jalur persawahan &amp; air terjun:
+          </p>
+          <div class="quota-admin-row">
+            <div>
+              <span class="stat-pill-label">BATAS MAKSIMUM HARIAN</span>
+              <strong class="stat-pill-value mono" id="adminMaxQuotaVal">40 Wisatawan / Hari</strong>
+            </div>
+            <div class="stepper">
+              <button type="button" id="btnAdminDecQuota" aria-label="Kurangi kuota maksimal">&minus;</button>
+              <input type="number" id="adminQuotaDisplay" value="40" readonly />
+              <button type="button" id="btnAdminIncQuota" aria-label="Tambah kuota maksimal">+</button>
+            </div>
+          </div>
+          <p class="panel-note" id="adminQuotaFeedback">
+            Perubahan kuota langsung memperbarui status ketersediaan pada katalog dan formulir reservasi wisatawan.
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-subtitle">Validasi Check-In E-Ticket QR</h2>
+            <span class="badge-terracotta-soft">Gerbang Masuk Desa</span>
+          </div>
+          <p class="panel-hint">
+            Pindai atau masukkan kode E-Ticket QR wisatawan saat tiba di pos sambutan Pokdarwis:
+          </p>
+          <div class="qr-verify-form">
+            <label for="qrTicketInput">Kode E-Ticket</label>
+            <input type="text" id="qrTicketInput" class="text-input mono" value="WK-2026-8841" placeholder="Contoh: WK-2026-8841" />
+            <button type="button" class="btn btn-primary" id="btnVerifyQr">Validasi QR</button>
+          </div>
+          <div id="qrVerifyResult" class="verify-feedback hidden" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- RESERVATION & VERIFICATION TABLE -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2 class="panel-subtitle">Tabel Reservasi Terpadu &amp; Laporan Bagi Hasil Mitra</h2>
+          <span class="mono panel-hint">Update Otomatis</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kode E-Ticket</th>
+                <th>Wisatawan</th>
+                <th>Paket Layanan</th>
+                <th>Jumlah</th>
+                <th>Bagian UMKM (85%)</th>
+                <th>Dana Desa (7% + Donasi)</th>
+                <th>Status Eco-Pledge</th>
+              </tr>
+            </thead>
+            <tbody id="dashBookingTableBody">
+              <!-- Populated dynamically by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL 1: LOGIN RBAC -->
+  <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="loginModalTitle" class="panel-title">Masuk ke Ekosistem WisataKita</h2>
+        <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="panel-hint">Pilih peran akun (Role-Based Access Control) untuk menguji alur platform multi-pihak:</p>
+
+      <div class="role-options">
+        <label class="role-card">
+          <input type="radio" name="rbacRole" value="wisatawan" checked />
+          <div>
+            <strong>Wisatawan (Pengguna Akhir)</strong>
+            <span>Eksplorasi desa, reservasi paket bundling UMKM &amp; E-Ticket QR</span>
+          </div>
+        </label>
+        <label class="role-card">
+          <input type="radio" name="rbacRole" value="pokdarwis" />
+          <div>
+            <strong>Pengelola Desa Wisata (Pokdarwis / BUMDes)</strong>
+            <span>Kelola kuota harian, validasi QR check-in &amp; dana konservasi</span>
+          </div>
+        </label>
+        <label class="role-card">
+          <input type="radio" name="rbacRole" value="umkm" />
+          <div>
+            <strong>Pelaku Usaha Lokal (Mitra UMKM Desa)</strong>
+            <span>Pantau pesanan homestay, kuliner, pemandu &amp; bagi hasil 85%</span>
+          </div>
+        </label>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="btnConfirmLogin">Lanjutkan Sesuai Peran</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: QRIS PAYMENT & E-TICKET QR CODE -->
+  <div id="qrisModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrisModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2 id="qrisModalTitle" class="panel-title">Pembayaran Digital QRIS &amp; E-Ticket</h2>
+        <button type="button" class="modal-close" data-close-modal="qrisModal" aria-label="Tutup">&times;</button>
+      </div>
+
+      <!-- STEP A: QRIS PAYMENT -->
+      <div id="qrisStepPay">
+        <p class="panel-hint">Pindai kode QRIS di bawah ini untuk menyelesaikan reservasi terpadu dan mengunci kuota harian Anda:</p>
+        <div class="qris-box">
+          <div class="qris-mock" role="img" aria-label="Kode QRIS simulasi pembayaran WisataKita">
+            <svg viewBox="0 0 120 120" width="140" height="140" aria-hidden="true">
+              <rect width="120" height="120" fill="#ffffff" />
+              <rect x="10" y="10" width="30" height="30" fill="none" stroke="#172a22" stroke-width="6" />
+              <rect x="18" y="18" width="14" height="14" fill="#172a22" />
+              <rect x="80" y="10" width="30" height="30" fill="none" stroke="#172a22" stroke-width="6" />
+              <rect x="88" y="18" width="14" height="14" fill="#172a22" />
+              <rect x="10" y="80" width="30" height="30" fill="none" stroke="#172a22" stroke-width="6" />
+              <rect x="18" y="88" width="14" height="14" fill="#172a22" />
+              <rect x="52" y="14" width="12" height="12" fill="#172a22" />
+              <rect x="52" y="34" width="16" height="16" fill="#4a735e" />
+              <rect x="16" y="54" width="20" height="12" fill="#172a22" />
+              <rect x="48" y="58" width="24" height="12" fill="#172a22" />
+              <rect x="82" y="52" width="24" height="14" fill="#b85b38" />
+              <rect x="54" y="82" width="14" height="24" fill="#172a22" />
+              <rect x="78" y="80" width="28" height="12" fill="#172a22" />
+              <rect x="84" y="98" width="22" height="12" fill="#4a735e" />
+            </svg>
+          </div>
+          <div class="qris-details">
+            <span class="eyebrow">SIMULASI PEMBAYARAN</span>
+            <strong>WisataKita - Pokdarwis &amp; UMKM Desa</strong>
+            <div class="mono qris-amount" id="modalPayTotal">Rp 785.000</div>
+            <span class="badge-sage">&#10003; Eco &amp; Cultural Pledge Disetujui</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" id="btnSimulateSuccessPay">
+          Simulasi Konfirmasi Pembayaran Berhasil
+        </button>
+      </div>
+
+      <!-- STEP B: ISSUED E-TICKET -->
+      <div id="qrisStepTicket" class="hidden">
+        <div class="ticket-banner">
+          <span class="badge-sage">&#10003; PEMBAYARAN BERHASIL &bull; E-TICKET TERBIT</span>
+          <h3 id="ticketVillageTitle">Desa Wisata Cisarua Asri</h3>
+          <p class="mono" id="ticketCodeDisplay">Kode Booking: WK-2026-9012</p>
+        </div>
+
+        <div class="ticket-meta-grid">
+          <div>
+            <span>Tanggal Kunjungan</span>
+            <strong id="ticketDateVal">14 Des 2026</strong>
+          </div>
+          <div>
+            <span>Jumlah Wisatawan</span>
+            <strong id="ticketVisitorVal">2 Orang</strong>
+          </div>
+          <div>
+            <span>Dana ke UMKM (85%)</span>
+            <strong class="mono" id="ticketUmkmVal">Rp 654.500</strong>
+          </div>
+          <div>
+            <span>Kas Desa &amp; Konservasi</span>
+            <strong class="mono" id="ticketDesaVal">Rp 68.900</strong>
+          </div>
+        </div>
+
+        <p class="panel-note">
+          Kuota harian destinasi telah diperbarui secara otomatis. Anda dapat menyalin kode booking di atas dan mengujinya pada fitur <strong>Validasi Check-In QR</strong> di Portal Desa / UMKM.
+        </p>
+
+        <div class="ticket-actions">
+          <button type="button" class="btn btn-outline" id="btnGoToDashboardFromTicket">Cek di Dashboard Pokdarwis</button>
+          <button type="button" class="btn btn-primary" data-close-modal="qrisModal">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>WisataKita</strong> - Digital Innovation for Sustainable Local Tourism Development
+      </div>
+      <div class="mono">Tim Masuk Monitor &bull; IT FEST X CTS 2026</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
