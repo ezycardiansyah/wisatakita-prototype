@@ -427,9 +427,11 @@
             Pindai atau masukkan kode E-Ticket QR wisatawan saat tiba di pos sambutan Pokdarwis:
           </p>
           <div class="qr-verify-form">
-            <label for="qrTicketInput">Kode E-Ticket</label>
-            <input type="text" id="qrTicketInput" class="text-input mono" value="WK-2026-8841" placeholder="Contoh: WK-2026-8841" />
-            <button type="button" class="btn btn-primary" id="btnVerifyQr">Validasi QR</button>
+            <div style="display: column; justify-content: space-between; align-items: center;">
+              <label for="qrTicketInput">Kode E-Ticket</label>
+              <input type="text" id="qrTicketInput" class="text-input mono" value="WK-2026-8841" placeholder="Contoh: WK-2026-8841" />
+              <button type="button" class="btn btn-primary" id="btnVerifyQr">Validasi QR</button>
+            </div>
           </div>
           <div id="qrVerifyResult" class="verify-feedback hidden" role="status" aria-live="polite"></div>
         </div>
