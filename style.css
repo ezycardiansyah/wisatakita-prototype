@@ -496,19 +496,19 @@ select:disabled {
 }
 
 .cover-forest {
-  background-image: url("../assets/cisarua_asri.jpeg");
+  background-image: url("/assets/cisarua_asri.jpeg");
   background-size: cover;
   background-position: center;
 }
 
 .cover-waterfall {
-  background-image: url("../assets/curug_cikaso.jpeg");
+  background-image: url("/assets/curug_cikaso.jpeg");
   background-size: cover;
   background-position: center;
 }
 
 .cover-coast {
-  background-image: url("../assets/pesisir.jpeg");
+  background-image: url("/assets/pesisir.jpeg");
   background-size: cover;
   background-position: center;
 }
