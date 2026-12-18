@@ -496,19 +496,27 @@ select:disabled {
 }
 
 .cover-forest {
-  background: linear-gradient(135deg, #1b362b 0%, #3d6350 100%);
+  background-image: url("assets/cisarua_asri.jpeg");
+  background-size: cover;
+  background-position: center;
 }
 
 .cover-waterfall {
-  background: linear-gradient(135deg, #244038 0%, #567d6b 100%);
+  background-image: url("assets/curug_cikaso.jpeg");
+  background-size: cover;
+  background-position: center;
 }
 
 .cover-coast {
-  background: linear-gradient(135deg, #7f442c 0%, #b85b38 100%);
+  background-image: url("assets/pesisir.jpeg");
+  background-size: cover;
+  background-position: center;
 }
 
 .cover-culture {
-  background: linear-gradient(135deg, #2d3e34 0%, #8c5137 100%);
+  background-image: url("https://img.cnt.traveloka.com/tvlk/blog/2024/09/shutterstock_1255866037.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 .card-cat-tag {
